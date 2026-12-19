@@ -4,15 +4,17 @@ import androidx.annotation.DrawableRes
 import hrln.interactive.sidekit.design.R
 
 /**
- * SideKit icons. The Figma file uses Material Symbols (Rounded, filled) named after their
+ * SideKit icons. The Figma file uses Material Symbols (Rounded, outlined) named after their
  * symbol (e.g. `chat`, `call_log`, `arrow_left_alt`); each entry is that symbol converted to a
- * VectorDrawable. Generated from the icon names in the Figma page "Design Iteration".
+ * VectorDrawable. `*Fill` entries carry the filled variant for active state marks and badges.
+ * Generated from the icon names in the Figma page "Design Iteration".
  */
 enum class SidekitIcon(@DrawableRes val drawable: Int) {
     AccountBalanceWallet(R.drawable.sk_ic_account_balance_wallet),
     Add(R.drawable.sk_ic_add),
     Alarm(R.drawable.sk_ic_alarm),
     Album(R.drawable.sk_ic_album),
+    AlbumFill(R.drawable.sk_ic_album_fill),
     AndroidCell4Bar(R.drawable.sk_ic_android_cell_4_bar),
     AndroidWifi3Bar(R.drawable.sk_ic_android_wifi_3_bar),
     Apps(R.drawable.sk_ic_apps),
@@ -21,12 +23,12 @@ enum class SidekitIcon(@DrawableRes val drawable: Int) {
     ArrowRightAlt(R.drawable.sk_ic_arrow_right_alt),
     ArrowUpward(R.drawable.sk_ic_arrow_upward),
     Artist(R.drawable.sk_ic_artist),
-    ArtistBorder(R.drawable.sk_ic_artist_border),
+    ArtistFill(R.drawable.sk_ic_artist_fill),
     Backspace(R.drawable.sk_ic_backspace),
     Bedtime(R.drawable.sk_ic_bedtime),
     Bluetooth(R.drawable.sk_ic_bluetooth),
     Bookmark(R.drawable.sk_ic_bookmark),
-    BookmarkBorder(R.drawable.sk_ic_bookmark_border),
+    BookmarkFill(R.drawable.sk_ic_bookmark_fill),
     BrandAwareness(R.drawable.sk_ic_brand_awareness),
     BusMapPin(R.drawable.sk_ic_bus_map_pin),
     Calculate(R.drawable.sk_ic_calculate),
@@ -41,24 +43,29 @@ enum class SidekitIcon(@DrawableRes val drawable: Int) {
     DeleteForever(R.drawable.sk_ic_delete_forever),
     DeployedCode(R.drawable.sk_ic_deployed_code),
     Docs(R.drawable.sk_ic_docs),
+    DocsFill(R.drawable.sk_ic_docs_fill),
     EcgHeart(R.drawable.sk_ic_ecg_heart),
     Edit(R.drawable.sk_ic_edit),
     Encrypted(R.drawable.sk_ic_encrypted),
     Explore(R.drawable.sk_ic_explore),
     Favorite(R.drawable.sk_ic_favorite),
+    FavoriteFill(R.drawable.sk_ic_favorite_fill),
     FlashOff(R.drawable.sk_ic_flash_off),
     FlashOn(R.drawable.sk_ic_flash_on),
     FlashlightOn(R.drawable.sk_ic_flashlight_on),
     FolderCopy(R.drawable.sk_ic_folder_copy),
     Home(R.drawable.sk_ic_home),
+    Info(R.drawable.sk_ic_info),
     KeyboardReturn(R.drawable.sk_ic_keyboard_return),
     LightMode(R.drawable.sk_ic_light_mode),
     Mail(R.drawable.sk_ic_mail),
     Map(R.drawable.sk_ic_map),
     Mic(R.drawable.sk_ic_mic),
+    MicFill(R.drawable.sk_ic_mic_fill),
     MicOff(R.drawable.sk_ic_mic_off),
     MoreHoriz(R.drawable.sk_ic_more_horiz),
     MusicNote2(R.drawable.sk_ic_music_note_2),
+    MusicNote2Fill(R.drawable.sk_ic_music_note_2_fill),
     NotificationsOff(R.drawable.sk_ic_notifications_off),
     PartlyCloudyDay(R.drawable.sk_ic_partly_cloudy_day),
     Pause(R.drawable.sk_ic_pause),
@@ -68,6 +75,10 @@ enum class SidekitIcon(@DrawableRes val drawable: Int) {
     PlaylistAdd(R.drawable.sk_ic_playlist_add),
     QrCodeScanner(R.drawable.sk_ic_qr_code_scanner),
     QueueMusic(R.drawable.sk_ic_queue_music),
+    QueueMusicFill(R.drawable.sk_ic_queue_music_fill),
+    Refresh(R.drawable.sk_ic_refresh),
+    Repeat(R.drawable.sk_ic_repeat),
+    RepeatOne(R.drawable.sk_ic_repeat_one),
     Search(R.drawable.sk_ic_search),
     Settings(R.drawable.sk_ic_settings),
     Shuffle(R.drawable.sk_ic_shuffle),

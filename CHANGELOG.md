@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Action icons move to Rounded outlined, with explicit `*Fill` variants for active state.**
+  `SidekitIcon` drawables used by action bars, Options and rows now come from Material Symbols
+  Rounded outlined (FILL=0), so the glyph weight is consistent instead of mixing filled and
+  outlined shapes. `ArtistBorder` and `BookmarkBorder` are replaced by the present-state pairs
+  `Artist`/`ArtistFill`, `Bookmark`/`BookmarkFill`, and `Favorite`/`FavoriteFill`; `AlbumFill`,
+  `QueueMusicFill`, `MicFill`, `DocsFill` and `MusicNote2Fill` cover category-row buttons and
+  notification silhouettes. The filled glyphs remain available only through the `*Fill` entries,
+  which callers use for badges, toggle on-states and category/nav-row buttons.
+
 - **The prompt family lands in the shared chrome.** `SideAction.restore` and `SideAction.confirm`
   join the role factories, and three prompt constructors ship with them: `restoreBar` offers a
   destructive edit back (accent, Undo glyph, label names the inverse), `confirmBar` asks before a
