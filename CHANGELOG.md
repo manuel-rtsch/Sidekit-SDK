@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **The swipe row carries the keypad's focus reveal.** `SidekitSwipeRow` now reveals its action
+  when the D-pad rests on the row (after two focus beats, so scrubbing Up/Down does not flash
+  buttons), keeps it open while focus moves into the action square, and snaps it back when focus
+  leaves. New `revealOnFocus` and `rowHeight` parameters, plus `LocalSwipeActionRevealed` so row
+  content can adapt while the action button is showing. Sidetrack's fork of the widget is gone.
+
 - **Unread deprecated shims are gone.** `SidephoneCanvas`, `SidekitSpacing.Compact` and
   `SidekitSpacing.actionBarHeight` are removed: no app in the tree calls them anymore. Use
   `DesignCanvas`, a default `SidekitSpacing()` and `LocalActionBarHeight` in composition.

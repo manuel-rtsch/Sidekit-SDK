@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -22,9 +24,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -43,8 +47,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import hrln.interactive.sidekit.design.R
@@ -54,7 +60,11 @@ import hrln.interactive.sidekit.design.rejectHapticConstant
 import hrln.interactive.sidekit.design.theme.SidekitTheme
 import kotlin.math.min
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+/** True while a swipe row's action button is visible, so its content can drop trailing metadata. */
+val LocalSwipeActionRevealed = compositionLocalOf { false }
 
 /** The action revealed by a left swipe. Delete is the default; other actions pass their own. */
 data class SwipeAction(
@@ -94,6 +104,9 @@ private class SwipeMetrics {
  *   (with a haptic tick); release there to run the action without the extra tap.
  * - Tapping the row while open closes it instead of opening the item.
  * - Opening one row closes any other row in [group].
+ * - With [revealOnFocus], a row focused by the D-pad reveals its action just like a swipe does,
+ *   after a short delay so holding Up/Down through a list does not flash every button.
+ * - Content can read [LocalSwipeActionRevealed] to adapt while the button is showing.
  *
  * Cost per drag frame: one float state write, a RenderNode translation for the row (no
  * re-record of its contents) and a redraw of the button behind it. Nothing recomposes except
@@ -107,6 +120,9 @@ fun SidekitSwipeRow(
     modifier: Modifier = Modifier,
     deleteLabel: String = stringResource(R.string.sk_sidekit_action_delete),
     action: SwipeAction? = null,
+    revealOnFocus: Boolean = true,
+    /** Height of the action square, so it matches the row that reveals it. */
+    rowHeight: Dp = SidekitTheme.spacing.itemHeight,
     content: @Composable () -> Unit
 ) {
     val density = LocalDensity.current
@@ -123,7 +139,7 @@ fun SidekitSwipeRow(
         destructive = true,
         onClick = onDelete
     )
-    val buttonPx = with(density) { spacing.itemHeight.toPx() }
+    val buttonPx = with(density) { rowHeight.toPx() }
     val gapPx = with(density) { spacing.itemOuterGap.toPx() }
     val radiusPx = with(density) { 36.dp.toPx() }
     val iconPx = with(density) { spacing.iconSize.toPx() }
@@ -133,6 +149,12 @@ fun SidekitSwipeRow(
     var offset by remember { mutableFloatStateOf(0f) }
     var settleJob by remember { mutableStateOf<Job?>(null) }
     var dragging by remember { mutableStateOf(false) }
+    // null until the row has reported focus at least once, so the first composition does not
+    // close a row that a touch swipe opened.
+    var focused by remember { mutableStateOf<Boolean?>(null) }
+    // The action button is a sibling focus target, not a child of the row's focus target. Track it
+    // separately so moving focus into the button does not look like the row losing focus.
+    var actionFocused by remember { mutableStateOf(false) }
     val arm = remember { Animatable(0f) }
 
     val isOpen by remember { derivedStateOf { offset < -1f } }
@@ -158,12 +180,43 @@ fun SidekitSwipeRow(
     LaunchedEffect(isOpen) {
         if (isOpen) {
             group.openKey = key
-        } else if (group.openKey == key && !dragging) {
-            group.openKey = null
+        } else {
+            // The button is gone, so it cannot still own focus.
+            actionFocused = false
+            if (group.openKey == key && !dragging) group.openKey = null
         }
     }
     LaunchedEffect(group, key) {
         snapshotFlow { group.openKey }.collect { open -> if (open != key && !dragging && offset != 0f) settle(0f) }
+    }
+    LaunchedEffect(focused, actionFocused) {
+        when {
+            focused == true -> {
+                // Wait for the focus to settle: a list scrubbed with Up/Down must not flash a
+                // button on every row it passes. Two beats is slower than a key repeat.
+                delay(FOCUS_SETTLE_MS)
+                if (!dragging) {
+                    group.openKey = key
+                    settle(openOffset)
+                }
+            }
+
+            focused == false && !actionFocused -> {
+                // Focus moving from the row into the action button arrives as two events: the row
+                // goes false and the button goes true. Give the button's event one frame to land
+                // before treating this as the row being left for good.
+                withFrameNanos { }
+                if (!actionFocused && !dragging && group.openKey == key) {
+                    // A key moved the focus on, so the list is already gliding to the next row.
+                    // Snap this one back instead of sliding it sideways underneath that motion.
+                    settleJob?.cancel()
+                    offset = 0f
+                    group.closeAll()
+                }
+            }
+
+            else -> Unit
+        }
     }
 
     val dragState = rememberDraggableState { delta ->
@@ -183,6 +236,13 @@ fun SidekitSwipeRow(
     Box(
         modifier
             .onSizeChanged { metrics.width = it.width }
+            .then(
+                if (revealOnFocus) {
+                    Modifier.onFocusChanged { focusState -> focused = focusState.hasFocus }
+                } else {
+                    Modifier
+                }
+            )
             .drawBehind {
                 val revealed = -offset - gapPx
                 if (revealed <= 0f) return@drawBehind
@@ -240,7 +300,9 @@ fun SidekitSwipeRow(
                 )
             }
     ) {
-        Box(Modifier.graphicsLayer { translationX = offset }) { content() }
+        CompositionLocalProvider(LocalSwipeActionRevealed provides isOpen) {
+            Box(Modifier.graphicsLayer { translationX = offset }) { content() }
+        }
         if (isOpen) {
             // While open, a tap on the row closes it rather than opening the item.
             Box(
@@ -259,14 +321,16 @@ fun SidekitSwipeRow(
             Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterEnd) {
                 Box(
                     Modifier
-                        .width(spacing.itemHeight)
+                        .width(rowHeight)
                         .fillMaxHeight()
+                        .onFocusChanged { actionFocused = it.isFocused }
                         .clickable(role = Role.Button, onClickLabel = swipeAction.label, indication = null, interactionSource = null) {
                             view.performHapticFeedback(
                                 if (swipeAction.destructive) rejectHapticConstant() else HapticFeedbackConstants.CONTEXT_CLICK
                             )
                             performAction()
                         }
+                        .semantics { contentDescription = swipeAction.label }
                 )
             }
         }
@@ -275,5 +339,8 @@ fun SidekitSwipeRow(
 
 /** Fraction of the row width past which releasing deletes outright. */
 const val FULL_SWIPE_FRACTION = 0.6f
+
+/** How long a focused row must rest before its action opens: two focus beats. */
+private const val FOCUS_SETTLE_MS = 280L
 private const val RESISTANCE = 0.3f
 private const val FLING_VELOCITY = 900f
