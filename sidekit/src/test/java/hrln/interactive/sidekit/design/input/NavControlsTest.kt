@@ -11,8 +11,6 @@ class NavControlsTest {
 
     private fun mapped(module: KeypadModule, code: Int): Int? = NavControls.applyDefault(module, code)
 
-    private fun isDirection(code: Int) = code in NavControls.all.take(4)
-
     @Test fun t9AndSundialAlreadySendCanonicalKeys() {
         // T9's D-pad / OK are already what focus and select act on: nothing to rewrite.
         for (code in listOf(

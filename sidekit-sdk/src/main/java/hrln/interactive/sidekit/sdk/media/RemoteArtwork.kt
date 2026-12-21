@@ -24,8 +24,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.util.AtomicFile
 import hrln.interactive.sidekit.design.components.SidekitIconImage
@@ -35,8 +33,6 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import kotlin.math.max
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -461,7 +457,7 @@ fun RemoteArtworkImage(
             }?.asImageBitmap()
         }
     }
-    Box(modifier.drawBehind { image?.let { drawRemoteArtwork(it) } }) {
+    Box(modifier.drawBehind { image?.let { drawCoverCrop(it) } }) {
         if (image == null) {
             SidekitIconImage(
                 icon = placeholder,
@@ -470,26 +466,4 @@ fun RemoteArtworkImage(
             )
         }
     }
-}
-
-/**
- * Draws [image] filling this box, centre-cropping when the bitmap's aspect does not match.
- *
- * The loader normally crops to exactly the size the caller asked for, so source and box agree.
- * They can still diverge — a panel resize or a re-measure lands before the keyed reload does —
- * and a plain stretch then distorts the picture for as long as the stale bitmap is on screen.
- * Cropping the source costs one scale calculation and never shows a stretched cover.
- */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRemoteArtwork(image: ImageBitmap) {
-    if (image.width <= 0 || image.height <= 0 || size.width <= 0f || size.height <= 0f) return
-    val dst = IntSize(size.width.roundToInt(), size.height.roundToInt())
-    val scale = max(size.width / image.width, size.height / image.height)
-    val srcW = (size.width / scale).roundToInt().coerceIn(1, image.width)
-    val srcH = (size.height / scale).roundToInt().coerceIn(1, image.height)
-    drawImage(
-        image,
-        srcOffset = IntOffset((image.width - srcW) / 2, (image.height - srcH) / 2),
-        srcSize = IntSize(srcW, srcH),
-        dstSize = dst
-    )
 }

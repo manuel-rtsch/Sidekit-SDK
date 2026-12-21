@@ -176,13 +176,20 @@ fun Thumbnail(uri: Uri?, width: Dp, height: Dp, modifier: Modifier = Modifier) {
             image = Thumbnails.load(context, uri, w, h)?.asImageBitmap()
         }
     }
-    Box(modifier.drawBehind { image?.let { drawThumbnail(it) } })
+    Box(modifier.drawBehind { image?.let { drawCoverCrop(it) } })
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawThumbnail(image: ImageBitmap) {
+/**
+ * Draws [image] filling this box, centre-cropping when the bitmap's aspect does not match.
+ *
+ * The loaders normally crop to exactly the size the caller asked for, so source and box agree.
+ * They can still diverge — a panel resize or a re-measure lands before the keyed reload does —
+ * and a plain stretch then distorts the picture for as long as the stale bitmap is on screen.
+ * Cropping the source costs one scale calculation and never shows a stretched picture.
+ */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCoverCrop(image: ImageBitmap) {
     if (image.width <= 0 || image.height <= 0 || size.width <= 0f || size.height <= 0f) return
     val dst = IntSize(size.width.roundToInt(), size.height.roundToInt())
-    // Crop rather than stretch when the box and the bitmap disagree, same as drawRemoteArtwork.
     val scale = max(size.width / image.width, size.height / image.height)
     val srcW = (size.width / scale).roundToInt().coerceIn(1, image.width)
     val srcH = (size.height / scale).roundToInt().coerceIn(1, image.height)
