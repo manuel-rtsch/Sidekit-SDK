@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Unread deprecated shims are gone.** `SidephoneCanvas`, `SidekitSpacing.Compact` and
+  `SidekitSpacing.actionBarHeight` are removed: no app in the tree calls them anymore. Use
+  `DesignCanvas`, a default `SidekitSpacing()` and `LocalActionBarHeight` in composition.
+
 - **Action icons move to Rounded outlined, with explicit `*Fill` variants for active state.**
   `SidekitIcon` drawables used by action bars, Options and rows now come from Material Symbols
   Rounded outlined (FILL=0), so the glyph weight is consistent instead of mixing filled and

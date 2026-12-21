@@ -51,12 +51,12 @@ import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.ChromeState
 import hrln.interactive.sidekit.design.action.HeaderHost
 import hrln.interactive.sidekit.design.action.LocalActionBarHeight
-import hrln.interactive.sidekit.design.action.LocalActionBarVisibleHeight
 import hrln.interactive.sidekit.design.action.LocalActionBarRoom
-import hrln.interactive.sidekit.design.action.LocalTouchMode
-import hrln.interactive.sidekit.design.action.actionBarTarget
+import hrln.interactive.sidekit.design.action.LocalActionBarVisibleHeight
 import hrln.interactive.sidekit.design.action.LocalChrome
 import hrln.interactive.sidekit.design.action.LocalHeaderOptionsInset
+import hrln.interactive.sidekit.design.action.LocalTouchMode
+import hrln.interactive.sidekit.design.action.actionBarTarget
 import hrln.interactive.sidekit.design.action.headerOptionsInset
 import hrln.interactive.sidekit.design.components.LocalImeVisible
 import hrln.interactive.sidekit.design.components.LocalTextEntryHost
@@ -84,15 +84,6 @@ object DesignCanvas {
      * side bars instead of stretching rows sideways.
      */
     fun density(widthPx: Int, heightPx: Int): Float = minOf(widthPx / WIDTH.toFloat(), heightPx / MIN_HEIGHT.toFloat())
-}
-
-/** The old Sidephone-only name for [DesignCanvas], kept for published SDK consumers. */
-@Deprecated("Use DesignCanvas; the canvas is 480 wide and grows taller on other keypad phones.", ReplaceWith("DesignCanvas"))
-object SidephoneCanvas {
-    const val WIDTH = DesignCanvas.WIDTH
-    const val HEIGHT = DesignCanvas.MIN_HEIGHT
-
-    fun density(widthPx: Int, heightPx: Int): Float = DesignCanvas.density(widthPx, heightPx)
 }
 
 /**
