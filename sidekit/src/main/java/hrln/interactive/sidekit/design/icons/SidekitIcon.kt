@@ -26,6 +26,7 @@ enum class SidekitIcon(@DrawableRes val drawable: Int) {
     ArtistFill(R.drawable.sk_ic_artist_fill),
     Backspace(R.drawable.sk_ic_backspace),
     Bedtime(R.drawable.sk_ic_bedtime),
+    BedtimeFill(R.drawable.sk_ic_bedtime_fill),
     Bluetooth(R.drawable.sk_ic_bluetooth),
     Bookmark(R.drawable.sk_ic_bookmark),
     BookmarkFill(R.drawable.sk_ic_bookmark_fill),
