@@ -75,6 +75,11 @@ fun SidekitHeader(
  * the corner the header's touch Options button occupies clear, so a field's text never runs under
  * it (see [LocalHeaderOptionsInset]).
  *
+ * [landing] marks the app's home/landing screen: the SDK draws the dev-build marker in its
+ * shared title header when the app is a dev build (`sk_build_label` is non-empty). A screen with a
+ * custom [header] shows the marker itself with [DevBuildPill], since the SDK does not draw its
+ * header.
+ *
  * [content] receives padding that keeps its last item clear of the action bar.
  */
 @Composable
@@ -87,11 +92,12 @@ fun SidekitScaffold(
     titleModifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
     trailingActions: List<SideAction> = emptyList(),
+    landing: Boolean = false,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val spacing = SidekitTheme.spacing
     val spec = if (header == null && title != null) HeaderSpec(title, titleAlign, titleModifier) else null
-    PublishChrome(spec, actions, options, trailingActions)
+    PublishChrome(spec, actions, options, trailingActions, landing)
 
     // Lets the action bar hand Up back to the content by name instead of by geometry. The
     // requester survives content changes (list swaps, new screens) and restoreFocusedChild()

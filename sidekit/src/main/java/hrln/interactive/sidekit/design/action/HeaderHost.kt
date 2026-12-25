@@ -27,11 +27,14 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import hrln.interactive.sidekit.design.R
+import hrln.interactive.sidekit.design.components.DevBuildPill
 import hrln.interactive.sidekit.design.components.SidekitHeader
 import hrln.interactive.sidekit.design.components.SidekitIconImage
 import hrln.interactive.sidekit.design.icons.SidekitIcon
@@ -140,7 +143,11 @@ internal fun HeaderHost(state: ChromeState, modifier: Modifier = Modifier, touch
     // The title's own inset is only the hit target: its text box already keeps itemPadding inside.
     // A custom header has no such inset, which is why [LocalHeaderOptionsInset] carries that too.
     val optionsShown = touchMode && hasOptions
-    val titleModifier = Modifier.padding(end = if (optionsShown) OPTIONS_BUTTON_SIZE else 0.dp)
+    val top = state.top
+    val buildLabel = stringResource(R.string.sk_build_label)
+    val showPill = top != null && top.landing && top.header != null && buildLabel.isNotEmpty()
+    val titleEnd = (if (optionsShown) OPTIONS_BUTTON_SIZE else 0.dp) + if (showPill) DEV_PILL_RESERVE else 0.dp
+    val titleModifier = Modifier.padding(end = titleEnd)
     // The title is drawn from headerPaddingTop down, so its line box starts there: put the button's
     // centre on the middle of that box, and figure and text sit on the same axis.
     val optionsTop = with(density) {
@@ -195,6 +202,23 @@ internal fun HeaderHost(state: ChromeState, modifier: Modifier = Modifier, touch
                     .padding(end = SidekitTheme.spacing.itemPadding, top = optionsTop)
             )
         }
+        if (showPill) {
+            val titleLine = with(density) { SidekitTheme.typography.title.lineHeight.toDp() }
+            val end = SidekitTheme.spacing.itemPadding + if (optionsShown) {
+                OPTIONS_BUTTON_SIZE + SidekitTheme.spacing.itemContentGap
+            } else {
+                0.dp
+            }
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(end = end, top = SidekitTheme.spacing.headerPaddingTop)
+                    .height(titleLine),
+                contentAlignment = Alignment.Center
+            ) {
+                DevBuildPill(buildLabel)
+            }
+        }
     }
 }
 
@@ -238,6 +262,9 @@ private val TITLE_TRAVEL = 0.dp
 
 /** Fraction of the swap spent fading the old title out before the new one starts fading in. */
 private const val HANDOFF = 0.35f
+
+/** Room the dev pill takes on the title's right, so the title never runs underneath it. */
+private val DEV_PILL_RESERVE = 96.dp
 
 /**
  * Touch target of the header's Options button; also the title space reserved while it is on screen.

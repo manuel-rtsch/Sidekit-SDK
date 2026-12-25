@@ -504,6 +504,7 @@ internal class ChromePublisher {
     var trailingActions: List<SideAction> by mutableStateOf(emptyList(), referentialEqualityPolicy())
     var header: HeaderSpec? by mutableStateOf(null, referentialEqualityPolicy())
     var options: List<SideAction> by mutableStateOf(emptyList(), referentialEqualityPolicy())
+    var landing: Boolean by mutableStateOf(false)
 
     private var bar: ActionBarSpec? = null
     private var barFor: List<SideAction>? = null
@@ -569,7 +570,8 @@ fun PublishChrome(
     header: HeaderSpec?,
     actions: List<SideAction>,
     options: List<SideAction> = emptyList(),
-    trailingActions: List<SideAction> = emptyList()
+    trailingActions: List<SideAction> = emptyList(),
+    landing: Boolean = false
 ) {
     val chrome = LocalChrome.current ?: return
     Publish(chrome, chrome.publishers) {
@@ -577,6 +579,7 @@ fun PublishChrome(
         it.actions = actions
         it.options = options
         it.trailingActions = trailingActions
+        it.landing = landing
     }
 }
 

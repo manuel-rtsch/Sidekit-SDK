@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sidekit design library: action bar defaults, case colours, keypad modules and keys, typing. Names start with sk_ (the library's resourcePrefix). -->
 <resources>
+    <!-- Dev build marker. Apps override sk_build_label in their dev source set; empty means no
+         marker is drawn on any screen. -->
+    <string name="sk_build_label" translatable="false"></string>
+    <string name="sk_build_pill_description" translatable="false">Development build</string>
     <!-- Default action-bar labels (SideAction.save/send/cancel/undo/delete) and the Options bar. -->
     <string name="sk_sidekit_action_save">Save</string>
     <string name="sk_sidekit_action_send">Send</string>
