@@ -75,6 +75,8 @@ import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.LocalChrome
 import hrln.interactive.sidekit.design.action.PublishActionOverride
 import hrln.interactive.sidekit.design.action.SideAction
+import hrln.interactive.sidekit.design.canvas.LocalFocusTouch
+import hrln.interactive.sidekit.design.canvas.keepTextEntryFocus
 import hrln.interactive.sidekit.design.icons.SidekitIcon
 import hrln.interactive.sidekit.design.input.Dictation
 import hrln.interactive.sidekit.design.input.KeypadModule
@@ -165,6 +167,7 @@ fun SidekitTextField(
 ) {
     val keypad = LocalKeypad.current
     val chrome = LocalChrome.current
+    val focusTouch = LocalFocusTouch.current
     // Focus can sit in the action bar below the screen. When that bar is a field's typing strip,
     // the cursor is on the strip's own mode / dictation / Done buttons, not off the field.
     val barFocused = chrome?.barFocused == true && chrome.barIsOverride
@@ -386,6 +389,7 @@ fun SidekitTextField(
     val highlight: () -> TextRange? = { if (!masked && focused && keypad?.session === session) keypad?.engine?.highlight else null }
     val fieldModifier = modifier
         .focusRequester(focusRequester)
+        .keepTextEntryFocus(focusTouch)
         // A tap in the field reopens the typing strip after Done closed it. Observe the press
         // without consuming it, so the text field keeps its own tap and caret handling.
         .pointerInput(Unit) {

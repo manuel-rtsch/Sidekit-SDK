@@ -5,6 +5,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -37,6 +39,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
@@ -51,12 +55,12 @@ import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.ChromeState
 import hrln.interactive.sidekit.design.action.HeaderHost
 import hrln.interactive.sidekit.design.action.LocalActionBarHeight
-import hrln.interactive.sidekit.design.action.LocalActionBarVisibleHeight
 import hrln.interactive.sidekit.design.action.LocalActionBarRoom
-import hrln.interactive.sidekit.design.action.LocalTouchMode
-import hrln.interactive.sidekit.design.action.actionBarTarget
+import hrln.interactive.sidekit.design.action.LocalActionBarVisibleHeight
 import hrln.interactive.sidekit.design.action.LocalChrome
 import hrln.interactive.sidekit.design.action.LocalHeaderOptionsInset
+import hrln.interactive.sidekit.design.action.LocalTouchMode
+import hrln.interactive.sidekit.design.action.actionBarTarget
 import hrln.interactive.sidekit.design.action.headerOptionsInset
 import hrln.interactive.sidekit.design.components.LocalImeVisible
 import hrln.interactive.sidekit.design.components.LocalTextEntryHost
@@ -127,11 +131,14 @@ fun SidekitCanvas(
     ) {
         val scale = DesignCanvas.density(constraints.maxWidth, constraints.maxHeight)
         val sideBars = constraints.maxWidth - DesignCanvas.WIDTH * scale >= 1f
+        val focusManager = LocalFocusManager.current
+        val focusTouch = remember { FocusTouch() }
         if (sideBars) Box(Modifier.fillMaxSize().background(SidekitTheme.colors.dark))
         CompositionLocalProvider(
             LocalDensity provides Density(density = scale, fontScale = 1f),
             LocalChrome provides chrome,
-            LocalKeypad provides keypad
+            LocalKeypad provides keypad,
+            LocalFocusTouch provides focusTouch
         ) {
             val hasFocus = revealFocusOnKeys()
             // The header's Options button is a touch affordance: it follows the window's input
@@ -223,6 +230,22 @@ fun SidekitCanvas(
                     // 3:4 tall, and the height is 640 or more.
                     .width(DesignCanvas.WIDTH.dp)
                     .fillMaxHeight()
+                    // Touch is a different cursor, not a second way to press the keypad's cursor:
+                    // the finger drops the focus ring after the target had its first pass. A text
+                    // input marks that pass (see [FocusTouch]) and keeps its focus; every passive
+                    // control leaves the canvas to clear it.
+                    .pointerInput(focusManager, focusTouch) {
+                        awaitEachGesture {
+                            focusTouch.reset()
+                            awaitFirstDown(
+                                requireUnconsumed = false,
+                                pass = PointerEventPass.Main
+                            )
+                            if (!focusTouch.consumeKeepFocus()) {
+                                focusManager.clearFocus(force = true)
+                            }
+                        }
+                    }
                     .onFocusChanged { hasFocus.value = it.hasFocus }
                     // Keep the content's last focused child saved for the action bar's Up key.
                     // The press records where focus is before the move, the release where it

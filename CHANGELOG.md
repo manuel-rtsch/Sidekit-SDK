@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Touch drops the keypad cursor; text entry keeps it.** A finger on a passive row, tile or
+  info line no longer leaves a focus ring behind: the canvas clears focus after the press reaches
+  its target. Text fields mark their own tap and keep focus, caret and typing session, so a tap to
+  reposition the caret no longer settles and restarts the word. A passive surface also takes
+  keypad focus only when Enter would do something; an info line without a destination is a label.
+
 - **Action icons move to Rounded outlined, with explicit `*Fill` variants for active state.**
   `SidekitIcon` drawables used by action bars, Options and rows now come from Material Symbols
   Rounded outlined (FILL=0), so the glyph weight is consistent instead of mixing filled and

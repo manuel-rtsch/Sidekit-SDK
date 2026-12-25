@@ -49,6 +49,13 @@ full height so a lazy form still composes every field.
 
 ## Touch parity
 
+- **A finger drops the keypad cursor.** Touching a passive control clears the focus ring after the
+  press has reached its target, so a ring never stays on a row the finger has already left. A text
+  input is not passive: it marks its own tap on the way down and keeps the cursor, the caret and
+  the typing session it already had. A tap in a quiet text field still takes focus, as text entry
+  requires.
+- **A focus stop has an action.** A passive surface takes the cursor only when Enter would do
+  something. A label that opens nothing is not a stop, even when it sits between two rows.
 - A square is large enough to hit and has a spoken description.
 - A wide button is at least as tall as the bar and accepts the full surface, not just the text.
 - A row's gutter is a tap target of its own, not a sliver at the edge.

@@ -46,6 +46,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.SideAction
+import hrln.interactive.sidekit.design.canvas.LocalFocusTouch
+import hrln.interactive.sidekit.design.canvas.keepTextEntryFocus
 import hrln.interactive.sidekit.design.icons.SidekitIcon
 import hrln.interactive.sidekit.design.theme.SidekitTheme
 import hrln.interactive.sidekit.design.theme.contentColorFor
@@ -163,6 +165,7 @@ internal fun TextEntryOverlay(
 ) {
     val entry = host.active ?: return
     if (!host.expanded) return
+    val focusTouch = LocalFocusTouch.current
     val colors = SidekitTheme.colors
     val spacing = SidekitTheme.spacing
     val focusManager = LocalFocusManager.current
@@ -219,6 +222,7 @@ internal fun TextEntryOverlay(
     val fieldModifier = Modifier
         .fillMaxWidth()
         .focusRequester(focusRequester)
+        .keepTextEntryFocus(focusTouch)
         .testTag(TEXT_ENTRY_FIELD_TAG)
 
     Box(
