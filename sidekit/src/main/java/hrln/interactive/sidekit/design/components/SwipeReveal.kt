@@ -106,6 +106,7 @@ private class SwipeMetrics {
  * - Opening one row closes any other row in [group].
  * - With [revealOnFocus], a row focused by the D-pad reveals its action just like a swipe does,
  *   after a short delay so holding Up/Down through a list does not flash every button.
+ * - Content can read [LocalSwipeActionRevealed] to adapt while the button is showing.
  *
  * Cost per drag frame: one float state write, a RenderNode translation for the row (no
  * re-record of its contents) and a redraw of the button behind it. Nothing recomposes except
@@ -121,7 +122,7 @@ fun SidekitSwipeRow(
     action: SwipeAction? = null,
     revealOnFocus: Boolean = true,
     /** Height of the action square, so it matches the row that reveals it. */
-    rowHeight: Dp? = null,
+    rowHeight: Dp = SidekitTheme.spacing.itemHeight,
     content: @Composable () -> Unit
 ) {
     val density = LocalDensity.current
@@ -138,8 +139,7 @@ fun SidekitSwipeRow(
         destructive = true,
         onClick = onDelete
     )
-    val actionHeight = rowHeight ?: spacing.itemHeight
-    val buttonPx = with(density) { actionHeight.toPx() }
+    val buttonPx = with(density) { rowHeight.toPx() }
     val gapPx = with(density) { spacing.itemOuterGap.toPx() }
     val radiusPx = with(density) { 36.dp.toPx() }
     val iconPx = with(density) { spacing.iconSize.toPx() }
@@ -192,9 +192,9 @@ fun SidekitSwipeRow(
     LaunchedEffect(focused, actionFocused) {
         when {
             focused == true -> {
-                // Wait for the focus to settle: a list being scrubbed with Up/Down must not flash
-                // a button on every row it passes. The wait is longer than a key repeat.
-                delay(FOCUS_SETTLE_MS.toLong())
+                // Wait for the focus to settle: a list scrubbed with Up/Down must not flash a
+                // button on every row it passes. Two beats is slower than a key repeat.
+                delay(FOCUS_SETTLE_MS)
                 if (!dragging) {
                     group.openKey = key
                     settle(openOffset)
@@ -207,6 +207,8 @@ fun SidekitSwipeRow(
                 // before treating this as the row being left for good.
                 withFrameNanos { }
                 if (!actionFocused && !dragging && group.openKey == key) {
+                    // A key moved the focus on, so the list is already gliding to the next row.
+                    // Snap this one back instead of sliding it sideways underneath that motion.
                     settleJob?.cancel()
                     offset = 0f
                     group.closeAll()
@@ -319,7 +321,7 @@ fun SidekitSwipeRow(
             Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterEnd) {
                 Box(
                     Modifier
-                        .width(actionHeight)
+                        .width(rowHeight)
                         .fillMaxHeight()
                         .onFocusChanged { actionFocused = it.isFocused }
                         .clickable(role = Role.Button, onClickLabel = swipeAction.label, indication = null, interactionSource = null) {
@@ -337,8 +339,8 @@ fun SidekitSwipeRow(
 
 /** Fraction of the row width past which releasing deletes outright. */
 const val FULL_SWIPE_FRACTION = 0.6f
+
+/** How long a focused row must rest before its action opens: two focus beats. */
+private const val FOCUS_SETTLE_MS = 280L
 private const val RESISTANCE = 0.3f
 private const val FLING_VELOCITY = 900f
-
-/** How long a row's focus must rest before its action square opens; slower than a key repeat. */
-private const val FOCUS_SETTLE_MS = 280

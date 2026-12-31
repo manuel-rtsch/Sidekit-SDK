@@ -90,15 +90,6 @@ object DesignCanvas {
     fun density(widthPx: Int, heightPx: Int): Float = minOf(widthPx / WIDTH.toFloat(), heightPx / MIN_HEIGHT.toFloat())
 }
 
-/** The old Sidephone-only name for [DesignCanvas], kept for published SDK consumers. */
-@Deprecated("Use DesignCanvas; the canvas is 480 wide and grows taller on other keypad phones.", ReplaceWith("DesignCanvas"))
-object SidephoneCanvas {
-    const val WIDTH = DesignCanvas.WIDTH
-    const val HEIGHT = DesignCanvas.MIN_HEIGHT
-
-    fun density(widthPx: Int, heightPx: Int): Float = DesignCanvas.density(widthPx, heightPx)
-}
-
 /**
  * Lays [content] out on the shared 480-wide design canvas. On the Sidephone this is exactly
  * 480 x 640 and a 1:1 mapping to physical pixels whatever density the system reports. On a taller

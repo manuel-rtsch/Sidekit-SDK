@@ -171,7 +171,7 @@ internal class ActionSlot(
 }
 
 @Stable
-internal class ActionBarModel {
+private class ActionBarModel {
     val slots = mutableStateListOf<ActionSlot>()
     val shown = Animatable(0f)
     private var hideJob: Job? = null

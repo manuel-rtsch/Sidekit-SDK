@@ -1,7 +1,6 @@
 package hrln.interactive.sidekit.design
 
 import hrln.interactive.sidekit.design.canvas.DesignCanvas
-import hrln.interactive.sidekit.design.canvas.SidephoneCanvas
 import hrln.interactive.sidekit.design.components.ListFade
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -54,13 +53,5 @@ class DesignCanvasTest {
         assertEquals(0.9375f, wideScale, 0f)
         assertEquals(640f, 600 / wideScale, 0.0001f)
         assertTrue(DesignCanvas.WIDTH * wideScale < 800f)
-    }
-
-    @Suppress("DEPRECATION")
-    @Test
-    fun `the old sidephone name forwards to the design canvas`() {
-        assertEquals(DesignCanvas.density(360, 640), SidephoneCanvas.density(360, 640), 0f)
-        assertEquals(DesignCanvas.WIDTH, SidephoneCanvas.WIDTH)
-        assertEquals(DesignCanvas.MIN_HEIGHT, SidephoneCanvas.HEIGHT)
     }
 }

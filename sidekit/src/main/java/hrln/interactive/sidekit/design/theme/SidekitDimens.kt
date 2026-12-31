@@ -32,29 +32,7 @@ data class SidekitSpacing(
     val compactRowHeight: Dp = 74.dp,
     val iconSize: Dp = 40.dp,
     val tileIconSize: Dp = 44.dp
-) {
-    /**
-     * The action bar used to be a theme size here. It now follows the input mode, because a
-     * keypad cannot use a finger-sized button: read [hrln.interactive.sidekit.design.action.LocalActionBarHeight]
-     * in composition instead. This stays only so a screen built against the old token keeps
-     * compiling; it reports the touch height and is not what the bar draws.
-     */
-    @Deprecated(
-        "The bar height follows the input mode now; read LocalActionBarHeight in composition.",
-        ReplaceWith("LocalActionBarHeight")
-    )
-    val actionBarHeight: Dp get() = 100.dp
-
-    companion object {
-        /**
-         * Compact chrome is the only layout: the header is one title line (61) with a 4 dp inset
-         * above it, 24 less than the Figma mock. Kept as an alias so callers compiling against
-         * the old preset do not break; it is the same object as a default [SidekitSpacing].
-         */
-        @Deprecated("Compact layout is the default now; use SidekitSpacing().", ReplaceWith("SidekitSpacing()"))
-        val Compact: SidekitSpacing = SidekitSpacing()
-    }
-}
+)
 
 @Immutable
 data class SidekitShapes(
