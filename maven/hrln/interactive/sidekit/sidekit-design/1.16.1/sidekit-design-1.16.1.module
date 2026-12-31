@@ -1,0 +1,196 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "hrln.interactive.sidekit",
+    "module": "sidekit-design",
+    "version": "1.16.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-common",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sidekit-design-1.16.1.aar",
+          "url": "sidekit-design-1.16.1.aar",
+          "size": 1232123,
+          "sha512": "039d0565341957f9ec3d14001cdd35a94576c20f91ae6219bfb3685ea575cfdb09f40b6c61864fa43a76e27d5b1e6ee336f0a85707f8cfea833a44f3d9c5db6b",
+          "sha256": "dc19142e1641116d8b9ce68fccfe3a7453dcce242106156e642154bf0809225c",
+          "sha1": "5b70e0c9fe8db78248d460645778bcb668f0576b",
+          "md5": "9c30f5de07c1d25bd1c93b12833efd12"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-compose",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-common",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sidekit-design-1.16.1.aar",
+          "url": "sidekit-design-1.16.1.aar",
+          "size": 1232123,
+          "sha512": "039d0565341957f9ec3d14001cdd35a94576c20f91ae6219bfb3685ea575cfdb09f40b6c61864fa43a76e27d5b1e6ee336f0a85707f8cfea833a44f3d9c5db6b",
+          "sha256": "dc19142e1641116d8b9ce68fccfe3a7453dcce242106156e642154bf0809225c",
+          "sha1": "5b70e0c9fe8db78248d460645778bcb668f0576b",
+          "md5": "9c30f5de07c1d25bd1c93b12833efd12"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "sidekit-design-1.16.1-sources.jar",
+          "url": "sidekit-design-1.16.1-sources.jar",
+          "size": 123614,
+          "sha512": "f1e563889582074c60548018377ddf5c1eea75ee646851769370698f9ccf55d30a4c78d90378a0597fd80b8738b7545b863ba6308618ca328e032d7a88c7f0e7",
+          "sha256": "214c51708a82d5f889becfcd8d19742b52478937313f73191d66790a90637f0a",
+          "sha1": "b1adb49de57a7edce8b4fc67d8a230142eee6da2",
+          "md5": "9985f26269de17359baa21fdd39134f9"
+        }
+      ]
+    }
+  ]
+}
