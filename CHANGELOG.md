@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.16.1 — 2026-12-31
+
+- **Dropping the cursor on touch waits for the release.** Clearing focus on the press made an
+  action bar recompose under the finger, so tapping a keypad-strip action could land on the
+  button that replaced it. The canvas now drops focus after the touch ends, and leaves the
+  keyboard rail's own focus moves alone while it is open.
+
 ## v1.16.0 — 2026-12-31
 
 - **The landing header marks dev builds.** A dev/profile build can override `sk_build_label` to draw the pill on the landing header while stable builds draw nothing.

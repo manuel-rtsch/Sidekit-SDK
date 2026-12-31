@@ -233,7 +233,14 @@ fun SidekitCanvas(
                                 pass = PointerEventPass.Main
                             )
                             if (!focusTouch.consumeKeepFocus()) {
-                                focusManager.clearFocus(force = true)
+                                // Wait for the release so dropping focus cannot swap the bar under
+                                // the finger and turn one tap into a second action.
+                                do {
+                                    val event = awaitPointerEvent(PointerEventPass.Main)
+                                } while (event.changes.any { it.pressed })
+                                // The keyboard rail moves focus to the next field; clearing it
+                                // after the click would close the rail the click just opened.
+                                if (!textEntry.expanded) focusManager.clearFocus(force = true)
                             }
                         }
                     }
