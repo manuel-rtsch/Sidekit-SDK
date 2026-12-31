@@ -324,7 +324,7 @@ fun SidekitSwipeRow(
                         .width(rowHeight)
                         .fillMaxHeight()
                         .onFocusChanged { actionFocused = it.isFocused }
-                        .clickable(role = Role.Button, onClickLabel = swipeAction.label, indication = null, interactionSource = null) {
+                        .clickable(role = Role.Button, onClickLabel = swipeAction.label) {
                             view.performHapticFeedback(
                                 if (swipeAction.destructive) rejectHapticConstant() else HapticFeedbackConstants.CONTEXT_CLICK
                             )

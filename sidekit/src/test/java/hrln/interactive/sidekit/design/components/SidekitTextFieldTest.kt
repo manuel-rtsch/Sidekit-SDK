@@ -20,8 +20,10 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -141,6 +143,39 @@ class SidekitTextFieldTest {
     }
 
     @Test
+    fun `the typing bars Done runs onDone rather than onEnter`() {
+        var done = 0
+        var enter = 0
+        showTypingBar(imeVisible = false, onDone = { done++ }, onEnter = { enter++ })
+
+        compose.onNodeWithContentDescription("Done typing").performClick()
+        compose.waitForIdle()
+
+        assertEquals(1, done)
+        assertEquals(0, enter)
+    }
+
+    @Test
+    fun `the ime action runs onDone even when onEnter is set`() {
+        var done = 0
+        var enter = 0
+        compose.setContent {
+            SidekitTheme {
+                SidekitTextField(
+                    rememberTextFieldState(""),
+                    singleLine = true,
+                    onDone = { done++ },
+                    onEnter = { enter++ }
+                )
+            }
+        }
+        compose.onNode(hasSetTextAction()).performImeAction()
+        compose.waitForIdle()
+        assertEquals(1, done)
+        assertEquals(0, enter)
+    }
+
+    @Test
     fun `the typing bar stays down while the on-screen keyboard is up`() {
         showTypingBar(imeVisible = true)
         compose.onNode(hasSetTextAction()).assertIsFocused()
@@ -237,14 +272,24 @@ class SidekitTextFieldTest {
     }
 
     /** A T9 field inside the canvas, where its typing bar can publish itself. */
-    private fun showTypingBar(imeVisible: Boolean) {
+    private fun showTypingBar(
+        imeVisible: Boolean,
+        onDone: (() -> Unit)? = null,
+        onEnter: (() -> Unit)? = null
+    ) {
         compose.setContent {
             val scope = rememberCoroutineScope()
             val keypad = remember { Keypad.forTesting(scope, T9Words.parse("hello\nhelp"), KeypadModule.T9) }
             CompositionLocalProvider(LocalImeVisible provides imeVisible) {
                 SidekitCanvas(keypad = keypad) {
                     SidekitTheme {
-                        SidekitTextField(rememberTextFieldState(""), singleLine = true, autoFocus = true)
+                        SidekitTextField(
+                            rememberTextFieldState(""),
+                            singleLine = true,
+                            autoFocus = true,
+                            onDone = onDone,
+                            onEnter = onEnter
+                        )
                     }
                 }
             }

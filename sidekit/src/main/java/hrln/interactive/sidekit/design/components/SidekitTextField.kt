@@ -135,6 +135,8 @@ import kotlinx.coroutines.delay
  *   [onDone] is set, `Default` otherwise.
  * @param onNext runs when the action key is `Next`; the caller moves the focus and the keyboard
  *   stays up, so a form is filled without returning the screen's actions.
+ * @param onEnter runs when a keypad's Enter / OK submits a one-line field. The IME's Done key and
+ *   the typing strip's Done still run [onDone] and leave the field. Null falls back to [onDone].
  * @param contentType the autofill hint for this field, so a password manager can fill it. A field
  *   focused by a keypad that types dismisses the platform's autofill picker instead, and does not
  *   publish the hint: the picker is a window of its own that takes the cursor and every key, and
@@ -163,7 +165,8 @@ fun SidekitTextField(
     masked: Boolean = false,
     imeAction: ImeAction? = null,
     onNext: (() -> Unit)? = null,
-    contentType: ContentType? = null
+    contentType: ContentType? = null,
+    onEnter: (() -> Unit)? = null
 ) {
     val keypad = LocalKeypad.current
     val chrome = LocalChrome.current
@@ -253,6 +256,11 @@ fun SidekitTextField(
     // up), everything else wraps the field up.
     val performAction: () -> Unit = {
         if (resolvedImeAction == ImeAction.Next) onNext?.invoke() else onDone?.invoke()
+    }
+    // Keypad Enter / OK: a single-line field has no newline there, so it submits without leaving
+    // the field (the search bar stays open and its own Done / Back leave instead).
+    val performEnter: () -> Unit = {
+        if (resolvedImeAction == ImeAction.Next) onNext?.invoke() else (onEnter ?: onDone)?.invoke()
     }
     // The bar's Done also leaves the field. Enter does not: a keypad keeps its mode and the screen
     // keeps the field, which is how the search bar stays open after a submit.
@@ -486,7 +494,7 @@ fun SidekitTextField(
                 // A one-line field has no newline: Enter / OK is the field's action.
                 if (native.action == android.view.KeyEvent.ACTION_DOWN && native.repeatCount == 0) {
                     session.finish()
-                    performAction()
+                    performEnter()
                 }
                 true
             } else {
@@ -505,7 +513,7 @@ fun SidekitTextField(
     )
     val fieldKeyboardAction = when {
         resolvedImeAction == ImeAction.Next -> onNext?.let { next -> KeyboardActionHandler { next() } }
-        onDone != null -> KeyboardActionHandler { onDone() }
+        onDone != null -> KeyboardActionHandler { finishAndLeave() }
         else -> null
     }
     val fieldDecoration: TextFieldDecorator = { field ->
@@ -584,7 +592,8 @@ fun SidekitTextField(
     masked: Boolean = false,
     imeAction: ImeAction? = null,
     onNext: (() -> Unit)? = null,
-    contentType: ContentType? = null
+    contentType: ContentType? = null,
+    onEnter: (() -> Unit)? = null
 ) {
     val state = rememberTextFieldState(value)
     val latest by rememberUpdatedState(onValueChange)
@@ -613,7 +622,8 @@ fun SidekitTextField(
         masked = masked,
         imeAction = imeAction,
         onNext = onNext,
-        contentType = contentType
+        contentType = contentType,
+        onEnter = onEnter
     )
 }
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.16.3 — 2026-12-31
+
+- **A swipe row's action draws the focus ring.** The revealed action button had dropped its themed
+  indication, so the keypad cursor vanished when it moved from the row to Remove. It now uses the
+  shared focus ring like every other clickable surface.
+
+- **Enter submits a one-line field without leaving it.** `SidekitTextField` gains `onEnter` for
+  keypad Enter / OK: a single-line field calls it, while the on-screen keyboard's Done and the
+  typing strip's Done still run `onDone` and leave the field, and a `Next` action still runs
+  `onNext`. Existing callers fall back to `onDone` when `onEnter` is null.
+
 ## v1.16.2 — 2026-12-31
 
 - **Only an action bar that swaps in place waits for the touch release.** Deferring every touch's
