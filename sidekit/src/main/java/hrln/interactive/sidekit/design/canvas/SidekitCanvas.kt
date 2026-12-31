@@ -232,15 +232,20 @@ fun SidekitCanvas(
                                 requireUnconsumed = false,
                                 pass = PointerEventPass.Main
                             )
+                            // An override bar swaps in place when its action runs; clearing focus on
+                            // the press would swap it under the finger, so clear after the release.
+                            val deferred = chrome.barIsOverride
                             if (!focusTouch.consumeKeepFocus()) {
-                                // Wait for the release so dropping focus cannot swap the bar under
-                                // the finger and turn one tap into a second action.
-                                do {
-                                    val event = awaitPointerEvent(PointerEventPass.Main)
-                                } while (event.changes.any { it.pressed })
-                                // The keyboard rail moves focus to the next field; clearing it
-                                // after the click would close the rail the click just opened.
-                                if (!textEntry.expanded) focusManager.clearFocus(force = true)
+                                if (deferred) {
+                                    do {
+                                        val event = awaitPointerEvent(PointerEventPass.Main)
+                                    } while (event.changes.any { it.pressed })
+                                    // The keyboard rail moves focus to the next field; clearing it
+                                    // after the click would close the rail the click just opened.
+                                    if (!textEntry.expanded) focusManager.clearFocus(force = true)
+                                } else {
+                                    focusManager.clearFocus(force = true)
+                                }
                             }
                         }
                     }

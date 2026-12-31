@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.16.2 — 2026-12-31
+
+- **Only an action bar that swaps in place waits for the touch release.** Deferring every touch's
+  focus drop kept a swipe row or the keyboard rail from settling correctly. Ordinary controls
+  clear focus on the press again; an override bar waits for release so tapping one of its buttons
+  cannot land on the button that replaces it, and the keyboard rail keeps its next-field focus.
+
 ## v1.16.1 — 2026-12-31
 
 - **Dropping the cursor on touch waits for the release.** Clearing focus on the press made an
