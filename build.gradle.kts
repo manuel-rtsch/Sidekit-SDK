@@ -32,9 +32,7 @@ allprojects {
 
     configure<com.diffplug.gradle.spotless.SpotlessExtension> {
         // A fork clone or a checkout without that ref can point it elsewhere: -PspotlessRatchet=upstream/main
-        // Fresh repo: until the GitHub remote exists there is no origin/main to ratchet against,
-        // so HEAD is the base. Point it at origin/main once the repo has been pushed.
-        ratchetFrom(providers.gradleProperty("spotlessRatchet").getOrElse("HEAD"))
+        ratchetFrom(providers.gradleProperty("spotlessRatchet").getOrElse("origin/main"))
         kotlin {
             target("src/**/*.kt")
             ktlint(libs.versions.ktlint.get()).editorConfigOverride(ktlintRulesFromEditorConfig)

@@ -51,9 +51,9 @@ class SidekitPublishConventionPlugin : Plugin<Project> {
         }
 
         // The POM points at whichever repository runs the workflow, so a fork's artifacts still
-        // describe where the code lives, with the canonical project as the fallback.
+        // describe where the code lives, with the standalone SDK repository as the fallback.
         val projectUrl = githubRepository?.let { "https://github.com/$it" }
-            ?: "https://github.com/HarlenPostill/Sidekit"
+            ?: "https://github.com/manuel-rtsch/Sidekit-SDK"
 
         val sidekitPublish = project.extensions.create<SidekitPublishExtension>("sidekitPublish")
         sidekitPublish.artifactId.convention(project.name)

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.16.0 — 2026-12-31
+
+- **The landing header marks dev builds.** A dev/profile build can override `sk_build_label` to draw the pill on the landing header while stable builds draw nothing.
 
 - **The swipe row carries the keypad's focus reveal.** `SidekitSwipeRow` now reveals its action
   when the D-pad rests on the row (after two focus beats, so scrubbing Up/Down does not flash
