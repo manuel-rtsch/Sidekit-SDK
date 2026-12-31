@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "hrln.interactive.sidekit",
+    "module": "sidekit-conventions",
+    "version": "1.16.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sidekit-conventions-1.16.0.aar",
+          "url": "sidekit-conventions-1.16.0.aar",
+          "size": 24328,
+          "sha512": "8e35c47c80665e21b268e52f43fb3cf68b1c44fbdc4636e4aaa9947d08306155579afb3476a6f8c9a41563eafbab25ffeb087b1855e38b0c0976d0b98485e0ee",
+          "sha256": "b2a150ee4aeccd45d9a4512b45722050bcb82e1b56dec2e25010a87c61155c4d",
+          "sha1": "7aa1837be5b8d5548a95e980f4e8319a628c6941",
+          "md5": "eb821cb7387e8db55bcff1f763963499"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sidekit-conventions-1.16.0.aar",
+          "url": "sidekit-conventions-1.16.0.aar",
+          "size": 24328,
+          "sha512": "8e35c47c80665e21b268e52f43fb3cf68b1c44fbdc4636e4aaa9947d08306155579afb3476a6f8c9a41563eafbab25ffeb087b1855e38b0c0976d0b98485e0ee",
+          "sha256": "b2a150ee4aeccd45d9a4512b45722050bcb82e1b56dec2e25010a87c61155c4d",
+          "sha1": "7aa1837be5b8d5548a95e980f4e8319a628c6941",
+          "md5": "eb821cb7387e8db55bcff1f763963499"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "sidekit-conventions-1.16.0-sources.jar",
+          "url": "sidekit-conventions-1.16.0-sources.jar",
+          "size": 6652,
+          "sha512": "a407b0fd54ed63ed6c6521de6bab1a2a7927db098ceaf29adb993b65b54e825d5c6d7165a2160406f95237c37ab4ec55257e51692e1922695a885a35e4bfc430",
+          "sha256": "576caeac9f2ecae77d0c08dd7b9740b484099a1f45b01e37d23f2304a50370c7",
+          "sha1": "6afcef12ecc2a2991e336e72de52d39d5f089740",
+          "md5": "b1796fed43949bad14bdcbc0f59e619c"
+        }
+      ]
+    }
+  ]
+}
